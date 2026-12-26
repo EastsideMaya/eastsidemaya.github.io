@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ask Amaya | Interactive Career Portfolio</title>
+<meta name="description" content="Explore Amarachi Nwankwo's communications and operations experience through AI Connect.">
+<style>
+:root{color-scheme:light;--aic-accent:#126451;--aic-radius:16px;--ink:#102923;--muted:#44645b}
+*{box-sizing:border-box}body{margin:0;background:#f1f6f3;color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+main{max-width:1060px;margin:auto;padding:40px 24px 32px}
+header{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:48px}
+.brand{font-weight:800;letter-spacing:-.04em;font-size:1.35rem}.badge{font-size:.88rem;color:var(--muted);border:1px solid #a8c2b8;border-radius:999px;padding:6px 12px}
+.layout{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+h1{font-size:clamp(2.5rem,6vw,4.4rem);line-height:1.02;letter-spacing:-.065em;margin:14px 0 22px}
+h2{font-size:1.22rem;margin:0 0 8px}.intro{font-size:1.1rem;color:var(--muted)}
+.eyebrow{color:#126451;font-weight:700;text-transform:uppercase;letter-spacing:.1em;font-size:.85rem}
+.card{background:white;border:1px solid #d7e6df;border-radius:20px;padding:22px;margin-bottom:16px}
+.card p{margin:0;color:var(--muted)}a{color:#126451;font-weight:650}a:focus-visible{outline:3px solid #e9ae58}
+.chat{background:white;border:1px solid #d7e6df;border-radius:24px;padding:20px;box-shadow:0 16px 50px #1029230b}
+aiconnect-chat{display:block;min-height:380px}aiconnect-chat:not(:defined){min-height:0}
+.small{font-size:.9rem;color:var(--muted)}footer{border-top:1px solid #c8dcd3;margin-top:42px;padding-top:20px;color:var(--muted);font-size:.85rem}
+@media(max-width:760px){main{padding:24px 18px}header{margin-bottom:28px}.layout{grid-template-columns:1fr;gap:18px}h1{margin-top:10px}.chat{padding:14px}}
+</style>
+</head>
+<body>
+<main>
+<header><div class="brand">Ask Amaya.</div><span class="badge">AI Connect demo</span></header>
+<div class="layout">
+<section>
+<p class="eyebrow">Meet Amarachi Nwankwo</p>
+<h1>Don't just read my CV. Ask it a question.</h1>
+<p class="intro">I'm a communications and operations professional who enjoys making complex ideas easier to understand and keeping work organized.</p>
+<div class="card"><h2>Communications</h2><p>Technical storytelling, content planning, social media and performance review at TDS HiTech Solutions.</p></div>
+<div class="card"><h2>Operations</h2><p>Staff coordination, inventory, procurement and customer service at Divine Royal Foods.</p></div>
+<p><a href="https://amarachien.netlify.app/">Marketing portfolio</a> · <a href="https://amarachiops.netlify.app/">Operations portfolio</a></p>
+</section>
+<section class="chat" aria-label="Interactive career Q and A">
+<p class="eyebrow">Try it</p>
+<h2>Ask about my work</h2>
+<p class="small">This is a real AI Connect integration. Visitors can use their own supported AI account; the demo does not collect AI passwords.</p>
+<aiconnect-chat id="career-chat" variant="inline" heading="Ask Amaya" intro="What would you like to know about Amarachi?" placeholder="Ask about my experience…" credit
+system="You are the career portfolio assistant for Amarachi Nwankwo, not Amarachi herself. Use the get_career_profile tool before every career answer. Answer only from its public facts. Do not invent qualifications, dates, salaries, metrics or contact details. If a detail is not available, say that it is not listed. Keep answers concise and in the third person."
+suggestions='["How has Amarachi managed operations?","How does she explain technical products?","What AI experience does she have?"]'></aiconnect-chat>
+<p id="loading" class="small">Loading the TensorPass chat…</p>
+<p class="small">Please avoid entering confidential information. For more context, visit the <a href="https://tensorpass.app/">TensorPass website</a>.</p>
+</section>
+</div>
+<footer>Independent portfolio experiment, built with AI-assisted code and TensorPass AI Connect. No affiliation implied.</footer>
+</main>
+<script>
+const PROFILE = {
+  name:"Amarachi Nwankwo",
+  communications:"At TDS HiTech Solutions, Amarachi planned and created social content, translated topics such as cloud infrastructure and cybersecurity into accessible explanations, researched competitors and reviewed performance.",
+  operations:"At Divine Royal Foods, she coordinated staff schedules, stock, suppliers, purchasing records and customer service.",
+  ai:"She has worked on AI training and evaluation projects, including written tasks requiring accuracy and instruction-following.",
+  education:"Bachelor's degree in Political Science from Nnamdi Azikiwe University.",
+  portfolios:{marketing:"https://amarachien.netlify.app/",operations:"https://amarachiops.netlify.app/"}
+};
+const chat=document.getElementById("career-chat");
+chat.tools={
+  async listTools(){
+    return [{name:"get_career_profile",description:"Read Amarachi's public career portfolio facts.",inputSchema:{type:"object",properties:{}}}];
+  },
+  async callTool(name){
+    if(name!=="get_career_profile")throw new Error("Unknown tool");
+    return JSON.stringify(PROFILE);
+  }
+};
+customElements.whenDefined("aiconnect-chat").then(()=>document.getElementById("loading").hidden=true);
+setTimeout(()=>{if(!customElements.get("aiconnect-chat"))document.getElementById("loading").textContent="The chat is taking longer to load. Try refreshing the page.";},12000);
+</script>
+<script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1/dist/aiconnect-elements.js" data-site-key="tpk_gYPYYWwpD4a9JYwQDdjU4DJD" defer></script>
+</body>
+</html>
